@@ -248,7 +248,7 @@ export default function WalletAI () {
                             <span className="w-full text-sm font-semibold sm:w-auto">Filter to:</span>
                             <label className="flex flex-auto items-center gap-2 sm:flex-none">
                                 <span className="app-label">Month:</span>
-                                <select value={filterMonth} onChange={(e) => setFilterMonth(e.target.value)} className="app-field min-w-36 cursor-pointer sm:w-36">
+                                <select value={filterMonth} onChange={(e) => setFilterMonth(e.target.value)} className="app-field w-36 flex-auto cursor-pointer sm:flex-none">
                                 <option value="">All months</option>
                                 <option value="1">January</option>
                                 <option value="2">February</option>
@@ -268,7 +268,7 @@ export default function WalletAI () {
                                 <span className="app-label">Year:</span>
                                 <input value={filterYear} onChange={(e) => setFilterYear(e.target.value)}
                                     type="number" min={MIN_YEAR} max={MAX_YEAR} aria-invalid={!!errorFilter}
-                                    className={"app-field sm:w-24" + (errorFilter ? " !border-neg" : "")}>
+                                    className={"app-field min-w-20 sm:w-24" + (errorFilter ? " !border-neg" : "")}>
                                 </input>
                             </label>
                             <button onClick={() => activeFilterAllTime()} className="btn btn-ghost w-full sm:w-auto">All time</button>
