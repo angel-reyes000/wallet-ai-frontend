@@ -246,9 +246,9 @@ export default function WalletAI () {
                     <div role="group" aria-label="Filter to" className="flex flex-col gap-2 xl:items-end">
                         <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
                             <span className="w-full text-sm font-semibold sm:w-auto">Filter to:</span>
-                            <label className="flex flex-1 items-center gap-2 sm:flex-none">
+                            <label className="flex flex-auto items-center gap-2 sm:flex-none">
                                 <span className="app-label">Month:</span>
-                                <select value={filterMonth} onChange={(e) => setFilterMonth(e.target.value)} className="app-field cursor-pointer sm:w-36">
+                                <select value={filterMonth} onChange={(e) => setFilterMonth(e.target.value)} className="app-field min-w-36 cursor-pointer sm:w-36">
                                 <option value="">All months</option>
                                 <option value="1">January</option>
                                 <option value="2">February</option>
