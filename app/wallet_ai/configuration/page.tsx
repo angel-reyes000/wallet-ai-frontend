@@ -65,89 +65,89 @@ export default function Configuration () {
 
     return (
         <>
-            <dialog ref={refLogoutModal} className="m-auto w-[90%] max-w-sm flex-col items-center gap-5 rounded-2xl border border-white/10 bg-app-surface p-6 text-center text-white shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-sm open:flex">
-                <span className="flex rounded-2xl bg-red-700/30 p-3 text-red-400"><MdLogout size={36} /></span>
+            <dialog ref={refLogoutModal} className="app-dialog w-[90%] max-w-sm flex-col items-center gap-6 p-7 text-center open:flex">
+                <span className="flex rounded-full bg-neg/15 p-4 text-neg"><MdLogout size={36} /></span>
                 <div className="flex flex-col gap-1">
-                    <p className="text-xl font-bold">Log out?</p>
-                    <p className="text-green-100/70">Are you sure you want to log out of your account?</p>
+                    <p className="font-display text-2xl font-semibold tracking-tight">Log out?</p>
+                    <p className="text-muted">Are you sure you want to log out of your account?</p>
                 </div>
                 <div className="flex w-full flex-col-reverse gap-3 sm:flex-row">
-                    <button onClick={() => refLogoutModal.current?.close()} className="btn btn-ghost flex-1 py-2.5">Cancel</button>
-                    <button onClick={() => logout()} className="btn btn-danger flex-1 py-2.5">Log out</button>
+                    <button onClick={() => refLogoutModal.current?.close()} className="btn btn-ghost flex-1">Cancel</button>
+                    <button onClick={() => logout()} className="btn btn-danger flex-1">Log out</button>
                 </div>
             </dialog>
-            <div className="min-w-0 flex-1 p-5 pb-40 text-white sm:p-8 sm:pb-40 lg:p-10 lg:pb-40">
-                <div className="mb-6">
-                    <h1 className='text-3xl font-bold tracking-tight sm:text-4xl'>Configuration</h1>
+            <div className="app-page">
+                <div>
+                    <h1 className='app-title'>Configuration</h1>
                 </div>
-                <div className="grid gap-5 md:grid-cols-2 2xl:grid-cols-3">
-                    <div className="app-card flex flex-col gap-4">
-                        <p className='flex flex-row items-center gap-3 text-lg font-bold'><span className="flex rounded-xl bg-green-700/30 p-2 text-green-300"><MdPerson size={24} /></span>Account</p>
-                        <div className="flex flex-wrap gap-x-10 gap-y-3">
+                <div className="max-w-5xl border-t border-app-line">
+                    <div className="grid gap-x-10 gap-y-4 border-b border-app-line py-7 md:grid-cols-[260px_minmax(0,1fr)] md:py-9">
+                        <h2 className="app-h2 flex h-fit items-center gap-3"><MdPerson aria-hidden size={20} className="text-muted" />Account</h2>
+                        <div className="grid gap-x-10 gap-y-5 sm:grid-cols-2">
                             <div className="min-w-0">
-                                <p className='text-sm font-semibold text-green-100/70'>Username:</p>
+                                <p className='app-label'>Username:</p>
                                 <p>{dataUser?.username}</p>
                             </div>
                             <div className="min-w-0">
-                                <p className='text-sm font-semibold text-green-100/70'>Email:</p>
+                                <p className='app-label'>Email:</p>
                                 <p className="break-all">{dataUser?.email}</p>
                             </div>
                             <div className="min-w-0">
-                                <p className='text-sm font-semibold text-green-100/70'>Created at:</p>
+                                <p className='app-label'>Created at:</p>
                                 <p>{dataUser?.created_at}</p>
                             </div>
                         </div>
 
                     </div>
-                    <div className="app-card flex flex-col gap-4">
-                        <p className='flex flex-row items-center gap-3 text-lg font-bold'><span className="flex rounded-xl bg-green-700/30 p-2 text-green-300"><MdColorLens size={24} /></span>Appearance</p>
+                    <div className="grid gap-x-10 gap-y-4 border-b border-app-line py-7 md:grid-cols-[260px_minmax(0,1fr)] md:py-9">
+                        <h2 className="app-h2 flex h-fit items-center gap-3"><MdColorLens aria-hidden size={20} className="text-muted" />Appearance</h2>
                         <div className="flex flex-col gap-2">
-                            <p className='text-sm font-semibold text-green-100/70'>Color background:</p>
-                            <label className='flex items-center gap-2'>
+                            <p className='app-label'>Color background:</p>
+                            <label className='flex min-h-11 w-full cursor-pointer items-center justify-between gap-4 font-medium'>
                                 White:
-                                <input type="checkbox" checked={theme === "light"} onChange={(e) => setTheme(e.target.checked ? "light" : "dark")} className="h-4 w-4 cursor-pointer accent-green-600"></input>
+                                <input type="checkbox" role="switch" checked={theme === "light"} onChange={(e) => setTheme(e.target.checked ? "light" : "dark")} className="app-switch"></input>
                             </label>
-                            <p className="text-[0.8rem] text-green-100/60">Cambia a tema claro u oscuro.</p>
-                            <p aria-live="polite" className={"min-h-4 text-[0.75rem] font-medium " + (saveState === "error" ? "text-red-400" : "text-green-300")}>
+                            <p className="text-sm text-muted">Cambia a tema claro u oscuro.</p>
+                            <p aria-live="polite" className={"min-h-4 text-sm font-medium " + (saveState === "error" ? "text-neg" : "text-pos")}>
                                 {saveState === "saving" ? "Saving..." : saveState === "saved" ? "Saved" : saveState === "error" ? "Could not save, try again." : ""}
                             </p>
                         </div>
                     </div>
-                    <div className="app-card flex flex-col gap-4">
-                        <p className='flex flex-row items-center gap-3 text-lg font-bold'><span className="flex rounded-xl bg-green-700/30 p-2 text-green-300"><MdAutoAwesome size={24} /></span>AI config</p>
+                    <div className="grid gap-x-10 gap-y-4 border-b border-app-line py-7 md:grid-cols-[260px_minmax(0,1fr)] md:py-9">
+                        <h2 className="app-h2 flex h-fit items-center gap-3"><MdAutoAwesome aria-hidden size={20} className="text-muted" />AI config</h2>
                         <div>
                             <label className='flex flex-col gap-2 font-semibold'>
                                 <div className="flex w-full justify-between">
                                     Temperature:
-                                    <p className="text-green-300">{temperature}</p>
+                                    <p className="text-pos">{temperature}</p>
                                 </div>
-                                <input value={temperature} onChange={(e) => setTemperature(Number(e.target.value))} type="range" min="0" max="1" step="0.1" className="w-full cursor-pointer accent-green-500"></input>
-                                <p className="text-[0.8rem] font-normal text-green-100/60">Mide el nivel de precision de cada respuesta de tu agente de IA donde 0 es mas especifico y 1 mas alusinado.</p>
-                                <p aria-live="polite" className={"min-h-4 text-[0.75rem] font-medium " + (saveState === "error" ? "text-red-400" : "text-green-300")}>
+                                <input value={temperature} onChange={(e) => setTemperature(Number(e.target.value))} type="range" min="0" max="1" step="0.1" className="w-full cursor-pointer accent-accent"></input>
+                                <p className="text-sm font-normal text-muted">Mide el nivel de precision de cada respuesta de tu agente de IA donde 0 es mas especifico y 1 mas alusinado.</p>
+                                <p aria-live="polite" className={"min-h-4 text-sm font-medium " + (saveState === "error" ? "text-neg" : "text-pos")}>
                                     {saveState === "saving" ? "Saving..." : saveState === "saved" ? "Saved" : saveState === "error" ? "Could not save, try again." : ""}
                                 </p>
                             </label>
                         </div>
                     </div>
-                    <div className="app-card flex flex-col gap-4">
-                        <p className='flex flex-row items-center gap-3 text-lg font-bold'><span className="flex rounded-xl bg-green-700/30 p-2 text-green-300"><MdSecurity size={24} /></span>Security and privacity</p>
+                    <div className="grid gap-x-10 gap-y-4 border-b border-app-line py-7 md:grid-cols-[260px_minmax(0,1fr)] md:py-9">
+                        <h2 className="app-h2 flex h-fit items-center gap-3"><MdSecurity aria-hidden size={20} className="text-muted" />Security and privacity</h2>
                         <div>
-                            <p className='text-sm font-semibold text-green-100/70'>Security and privacity:</p>
-                            <p className="text-[0.9rem] text-green-100/60">{textSecurityPrivacity}</p>
+                            <p className='app-label'>Security and privacity:</p>
+                            <p className="max-w-prose text-[0.9375rem] leading-relaxed text-muted">{textSecurityPrivacity}</p>
                         </div>
                     </div>
-                    <div className="app-card flex flex-col gap-4">
-                        <p className='flex flex-row items-center gap-3 text-lg font-bold'><span className="flex rounded-xl bg-green-700/30 p-2 text-green-300"><MdInfoOutline size={24} /></span>About of</p>
+                    <div className="grid gap-x-10 gap-y-4 border-b border-app-line py-7 md:grid-cols-[260px_minmax(0,1fr)] md:py-9">
+                        <h2 className="app-h2 flex h-fit items-center gap-3"><MdInfoOutline aria-hidden size={20} className="text-muted" />About of</h2>
                         <div>
-                            <p className='text-sm font-semibold text-green-100/70'>About of:</p>
-                            <p className="text-[0.9rem] text-green-100/60">{textAboutOf}</p>
+                            <p className='app-label'>About of:</p>
+                            <p className="max-w-prose text-[0.9375rem] leading-relaxed text-muted">{textAboutOf}</p>
                         </div>
                     </div>
-                    <div className="app-card flex flex-col gap-4">
-                        <p className='flex flex-row items-center gap-3 text-lg font-bold'><span className="flex rounded-xl bg-red-700/30 p-2 text-red-400"><MdLogout size={24} /></span>Log out</p>
+                    <div className="grid gap-x-10 gap-y-4 border-b border-app-line py-7 md:grid-cols-[260px_minmax(0,1fr)] md:py-9">
+                        <h2 className="app-h2 flex h-fit items-center gap-3"><MdLogout aria-hidden size={20} className="text-neg" />Log out</h2>
                         <div className="flex flex-1 flex-col justify-between gap-4">
-                            <p className="text-[0.9rem] text-green-100/60">Close your session on this device. You will need to log in again to see your finances.</p>
-                            <button onClick={() => refLogoutModal.current?.showModal()} className="btn btn-danger w-fit px-5 py-2.5"><MdLogout size={18} />Log out</button>
+                            <p className="max-w-prose text-[0.9375rem] leading-relaxed text-muted">Close your session on this device. You will need to log in again to see your finances.</p>
+                            <button onClick={() => refLogoutModal.current?.showModal()} className="btn btn-danger w-fit px-5"><MdLogout size={18} />Log out</button>
                         </div>
                     </div>
                 </div>

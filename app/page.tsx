@@ -98,155 +98,150 @@ export default function Home () {
 
   }, [stateToken])
 
-  const navLink = 'cursor-pointer rounded-lg px-4 py-2 text-sm font-medium text-gray-700 transition-colors duration-200 hover:bg-brand-soft hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand';
-  const mobileNavLink = 'w-full cursor-pointer rounded-lg px-4 py-3 text-left text-base font-medium text-gray-700 transition-colors duration-200 hover:bg-brand-soft hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand';
+  const navLink = 'min-h-11 cursor-pointer rounded-full px-4 text-[0.9375rem] font-medium text-ink-soft transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-brand';
+  const mobileNavLink = 'min-h-12 w-full cursor-pointer border-b border-rule text-left text-lg font-medium last:border-0 focus-visible:outline-2 focus-visible:outline-brand';
 
   return (
     <>
-      <dialog ref={refModal} className='m-auto flex w-[90%] max-w-md flex-col items-center gap-6 rounded-2xl p-8 text-center shadow-2xl backdrop:bg-black/50 backdrop:backdrop-blur-sm'>
-          <div className='flex w-fit rounded-2xl bg-brand p-4 text-white shadow-lg shadow-green-900/20'>
-              <LuLock size={44} />
+      <dialog ref={refModal} className='m-auto flex w-[90%] max-w-md flex-col gap-7 rounded-[24px] bg-paper p-8 text-ink shadow-2xl backdrop:bg-brand-deep/70 backdrop:backdrop-blur-[3px]'>
+          <div className='flex w-fit rounded-full bg-brand p-4 text-lime'>
+              <LuLock size={28} />
           </div>
-          <div className='flex flex-col gap-2'>
-              <p className='text-2xl font-bold text-gray-900'>Log in to continue.</p>
-              <p className='text-base leading-relaxed text-gray-600'>For you security we closed your session, log in to continue manage your finances.</p>
+          <div className='flex flex-col gap-3'>
+              <p className='font-display text-3xl leading-tight font-semibold tracking-[-0.03em]'>Log in to continue.</p>
+              <p className='leading-relaxed text-ink-soft'>For you security we closed your session, log in to continue manage your finances.</p>
           </div>
           <div className='flex w-full flex-col-reverse gap-3 sm:flex-row'>
-              <button onClick={() => closeModal(false)} className='w-full cursor-pointer rounded-lg border border-gray-300 px-4 py-2.5 text-base font-semibold text-gray-700 transition duration-200 hover:bg-gray-100 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:w-1/2'>Cancel</button>
-              <button onClick={() => closeModal(true)} className='w-full cursor-pointer rounded-lg bg-brand px-4 py-2.5 text-base font-semibold text-white shadow-sm transition duration-200 hover:bg-brand-dark active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:w-1/2'>Log in</button>
+              <button onClick={() => closeModal(false)} className='pub-btn w-full border border-[#b9bdae] hover:bg-brand-soft sm:w-1/2'>Cancel</button>
+              <button onClick={() => closeModal(true)} className='pub-btn w-full bg-brand text-white hover:bg-brand-dark sm:w-1/2'>Log in</button>
           </div>
       </dialog>
       {/*--------------------------------------------------ORIGINAL MENU----------------------------------------------------*/}
-      <header className='fixed top-0 z-10 w-full border-b border-green-900/10 bg-white/85 backdrop-blur-md'>
-        <div className='mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-6 md:px-10'>
-          <div onClick={() => scrollIntoViewPersonality("mainSection")} className='flex cursor-pointer items-center gap-2'>
-            <Image src={logo} width={40} height={40} alt='logo'></Image>
-            <p className='flex text-[1.5rem] font-bold text-gray-900'>Wallet-<span className='bg-linear-to-t from-green-800 to-green-500 bg-clip-text text-transparent'>AI</span></p>
+      <header className='fixed top-0 z-10 w-full bg-paper/95 text-ink'>
+        <div className='mx-auto flex h-[72px] w-full max-w-7xl items-center justify-between border-b border-rule px-5 md:px-10'>
+          <div onClick={() => scrollIntoViewPersonality("mainSection")} className='flex cursor-pointer items-center gap-2.5'>
+            <Image src={logo} width={36} height={36} alt='logo'></Image>
+            <p className='flex font-display text-[1.375rem] font-semibold tracking-[-0.03em]'>Wallet-<span className='text-brand'>AI</span></p>
           </div>
-          <div className='hidden items-center gap-2 md:flex lg:gap-4'>
+          <div className='hidden items-center gap-1 md:flex'>
             <button type='button' onClick={() => scrollIntoViewPersonality("sectionWork")} className={navLink}>How does it work</button>
             <button type='button' onClick={() => scrollIntoViewPersonality("sectionSecurity")} className={navLink}>Security</button>
             <button onClick={() => {
               localStorage.removeItem('token');
               router.push('/login');
-            }} className='ml-2 cursor-pointer rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition duration-200 hover:bg-brand-dark active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand'>{stateToken ? 'Log out' : 'Log in'}</button>
+            }} className='pub-btn ml-3 !min-h-11 bg-ink text-sm text-white hover:bg-brand'>{stateToken ? 'Log out' : 'Log in'}</button>
           </div>
-          <button type='button' aria-label={openMenu ? 'Close menu' : 'Open menu'} aria-expanded={openMenu} onClick={() => setOpenMenu(!openMenu)} className='flex cursor-pointer items-center justify-center rounded-lg p-2 text-gray-800 transition-colors hover:bg-brand-soft md:hidden'>
+          <button type='button' aria-label={openMenu ? 'Close menu' : 'Open menu'} aria-expanded={openMenu} onClick={() => setOpenMenu(!openMenu)} className='flex size-11 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-brand-soft md:hidden'>
             {openMenu ? (
-              <FaPlus size={28} className='rotate-45' />
+              <FaPlus size={22} className='rotate-45' />
             ):(
-              <LuMenu size={28} />
+              <LuMenu size={26} />
             )}
           </button>
         </div>
         {openMenu && (
-          <div className='flex flex-col gap-1 border-t border-green-900/10 bg-white px-6 py-3 shadow-lg md:hidden'>
+          <div className='flex flex-col border-b border-rule bg-paper px-5 py-2 md:hidden'>
             <button type='button' onClick={() => scrollIntoViewPersonality("sectionWork")} className={mobileNavLink}>How does it work</button>
             <button type='button' onClick={() => scrollIntoViewPersonality("sectionSecurity")} className={mobileNavLink}>Security</button>
           </div>
         )}
       </header>
       {/*--------------------------------------------------MENU FAKE (spacer)----------------------------------------------------*/}
-      <div aria-hidden='true' className='h-16 w-full bg-white' />
-      <main className='h-auto bg-white text-gray-900'>
-        <section id='mainSection' className='relative overflow-hidden bg-[url(@/public/images-home/fondo-cuadriculado.png)]'>
-          <div aria-hidden='true' className='pointer-events-none absolute inset-0 bg-linear-to-b from-white/80 via-white/60 to-green-50' />
-          <div className='relative mx-auto grid w-full max-w-7xl items-center gap-12 px-6 py-16 md:grid-cols-2 md:px-10 md:py-24'>
-            <div className='flex flex-col gap-10'>
-              <div className='flex flex-col gap-5'>
-                <h1 className='text-4xl font-extrabold leading-[1.1] tracking-tight text-gray-900 sm:text-5xl lg:text-6xl'>Knows <span className='bg-linear-to-r from-brand to-green-500 bg-clip-text text-transparent'>where your money goes</span> before it&apos;s gone</h1>
-                <p className='max-w-xl text-lg leading-relaxed text-gray-600'>Gather your accounts and see how much you have left at the end of the month.</p>
-              </div>
-              <div className='flex justify-center md:justify-start'>
-                <button onClick={() => showModal()}  data-aos="zoom-in" className='w-full cursor-pointer rounded-xl bg-brand px-8 py-3.5 text-lg font-semibold text-white shadow-lg shadow-green-900/25 transition duration-200 hover:bg-brand-dark hover:shadow-xl active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:w-auto'>Start...</button>
-              </div>
+      <div aria-hidden='true' className='h-[72px] w-full bg-paper' />
+      <main className='h-auto overflow-x-clip bg-paper text-ink'>
+        <section id='mainSection' className='mx-auto grid w-full max-w-7xl items-center gap-12 px-5 py-12 md:grid-cols-2 md:gap-10 md:px-10 md:py-20 lg:gap-16'>
+          <div className='flex min-w-0 flex-col gap-6'>
+            <h1 className='text-[clamp(2.75rem,5.6vw,4.75rem)] leading-[0.98] font-semibold tracking-[-0.05em]'>Knows <span className='text-brand'>where your money goes</span> before it&apos;s gone</h1>
+            <div className='flex flex-col items-start gap-8'>
+              <p className='max-w-md text-lg leading-relaxed text-ink-soft'>Gather your accounts and see how much you have left at the end of the month.</p>
+              <button onClick={() => showModal()}  data-aos="zoom-in" className='pub-btn w-full bg-brand !px-9 text-lg text-white hover:bg-brand-dark sm:w-auto'>Start...</button>
             </div>
-            <Image data-aos="zoom-out" className='mx-auto h-auto w-full max-w-xl rounded-2xl bg-white p-1 shadow-xl shadow-green-900/10 ring-1 ring-green-900/10' src={grafica} width={700} height={700} alt='grafica'></Image>
           </div>
-        </section>
-        <section id="sectionWork" className='bg-brand-soft'>
-          <div className='mx-auto flex w-full max-w-7xl flex-col gap-12 px-6 py-16 md:px-10 md:py-24'>
-            <div className='flex flex-col items-center gap-3 text-center'>
-              <h2 className='text-3xl font-bold tracking-tight sm:text-4xl'>¿How does it work?</h2>
-              <span aria-hidden='true' className='h-1 w-16 rounded-full bg-brand' />
-            </div>
-            <div className='grid gap-6 md:grid-cols-3'>
-              <div data-aos="fade-right" className='flex flex-col gap-3 rounded-2xl border border-green-900/10 bg-white p-4 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-green-900/10 motion-reduce:transition-none motion-reduce:hover:translate-y-0'>
-                <Image src={step_1} width={400} height={400} className='h-auto w-full rounded-xl' alt='login ilustration'></Image>
-                <div className='flex flex-col gap-1 px-1 pb-1'>
-                  <span className='flex h-8 w-8 items-center justify-center rounded-full bg-brand text-sm font-bold text-white'>1</span>
-                  <p className='mt-2 text-xl font-bold'>Log in</p>
-                  <p className='leading-relaxed text-gray-600'>Sign up, log in and start the experience.</p>
-                </div>
-              </div>
-              <div data-aos="fade-right" className='flex flex-col gap-3 rounded-2xl border border-green-900/10 bg-white p-4 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-green-900/10 motion-reduce:transition-none motion-reduce:hover:translate-y-0'>
-                <Image src={step_2} width={400} height={400} className='h-auto w-full rounded-xl' alt='button ilustration'></Image>
-                <div className='flex flex-col gap-1 px-1 pb-1'>
-                  <span className='flex h-8 w-8 items-center justify-center rounded-full bg-brand text-sm font-bold text-white'>2</span>
-                  <p className='mt-2 text-xl font-bold'>Add your balance</p>
-                  <p className='leading-relaxed text-gray-600'>Add as much balance as you want to manage, with no limits.</p>
-                </div>
-              </div>
-              <div data-aos="fade-right" className='flex flex-col gap-3 rounded-2xl border border-green-900/10 bg-white p-4 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-green-900/10 motion-reduce:transition-none motion-reduce:hover:translate-y-0'>
-                <Image src={step_3} width={400} height={400} className='h-auto w-full rounded-xl' alt='grafic ilustration'></Image>
-                <div className='flex flex-col gap-1 px-1 pb-1'>
-                  <span className='flex h-8 w-8 items-center justify-center rounded-full bg-brand text-sm font-bold text-white'>3</span>
-                  <p className='mt-2 text-xl font-bold'>Manage and ajust</p>
-                  <p className='leading-relaxed text-gray-600'>Review and manage your expenses.</p>
-                </div>
+          <div className='relative h-[300px] min-w-0 overflow-hidden rounded-[28px] bg-brand-deep sm:h-[380px] lg:h-[440px]'>
+            <svg aria-hidden='true' viewBox='0 0 2000 1000' preserveAspectRatio='none' className='absolute inset-0 h-full w-full'>
+              <g stroke='#fff' strokeOpacity='.09' vectorEffect='non-scaling-stroke'>
+                <path d='M0 200H2000M0 400H2000M0 600H2000M0 800H2000' vectorEffect='non-scaling-stroke' />
+              </g>
+              <path d='M0 790 L400 665 L795 725 L1190 470 L1580 330 L2000 140 V1000 H0Z' fill='#c5f277' fillOpacity='.1' />
+              <path d='M0 790 L400 665 L795 725 L1190 470 L1580 330 L2000 140' fill='none' stroke='#c5f277' strokeWidth='3' vectorEffect='non-scaling-stroke' />
+            </svg>
+            <div aria-hidden='true' data-aos="fade-up" className='absolute bottom-[-30px] left-[8%] w-[230px] sm:w-[280px] md:w-[76%] md:max-w-[330px]'>
+              <div className='card-premium flex aspect-[1.6] w-full -rotate-6 flex-col justify-between rounded-[18px] bg-brand p-5 text-white sm:p-6'>
+                <p className='font-display text-xl font-semibold tracking-tight'>Wallet-AI</p>
+                <span className='card-chip' />
+                <p className='font-mono text-sm tracking-[0.06em] whitespace-nowrap lg:text-lg lg:tracking-[0.08em]'>**** **** **** ****</p>
               </div>
             </div>
           </div>
         </section>
-        <section id="sectionSecurity" className='relative overflow-hidden bg-brand-deep text-white'>
-          <div aria-hidden='true' className='pointer-events-none absolute -top-32 -right-32 h-96 w-96 rounded-full bg-green-500/15 blur-3xl' />
-          <div className='relative mx-auto flex w-full max-w-7xl flex-col gap-12 px-6 py-16 md:px-10 md:py-24'>
-            <div className='flex flex-col gap-3'>
-              <h2 className='text-3xl font-bold tracking-tight sm:text-4xl'>Security</h2>
-              <span aria-hidden='true' className='h-1 w-16 rounded-full bg-green-400' />
-            </div>
-            <div className='grid items-center gap-12 md:grid-cols-2'>
-              <div className='flex flex-col items-center justify-center gap-6 text-center'>
-                <p className='text-2xl font-bold leading-snug sm:text-3xl'>Your financial information is yours.</p>
-                <Image data-aos="zoom-out" src={security} width={100} height={100} alt='shield ilustration'></Image>
+        <section id="sectionWork" className='border-t border-rule bg-brand-soft'>
+          <div className='mx-auto w-full max-w-7xl px-5 py-14 md:px-10 md:py-16'>
+            <h2 className='mb-7 text-3xl font-semibold tracking-[-0.035em] sm:text-4xl'>¿How does it work?</h2>
+            <ol className='border-b border-rule'>
+              <li data-aos="fade-up" className='grid grid-cols-[28px_minmax(0,1fr)_112px] items-center gap-4 border-t border-rule py-5 sm:grid-cols-[40px_minmax(0,1fr)_200px] sm:gap-6'>
+                <span className='font-display text-2xl font-semibold tracking-tight text-brand sm:text-3xl'>1</span>
+                <div>
+                  <p className='font-display text-lg font-semibold tracking-[-0.02em] sm:text-xl'>Log in</p>
+                  <p className='mt-1 max-w-sm text-[0.9375rem] leading-normal sm:text-base text-ink-soft'>Sign up, log in and start the experience.</p>
+                </div>
+                <Image src={step_1} sizes='(min-width: 640px) 200px, 112px' className='h-auto w-full rounded-xl' alt='login ilustration'></Image>
+              </li>
+              <li data-aos="fade-up" className='grid grid-cols-[28px_minmax(0,1fr)_112px] items-center gap-4 border-t border-rule py-5 sm:grid-cols-[40px_minmax(0,1fr)_200px] sm:gap-6'>
+                <span className='font-display text-2xl font-semibold tracking-tight text-brand sm:text-3xl'>2</span>
+                <div>
+                  <p className='font-display text-lg font-semibold tracking-[-0.02em] sm:text-xl'>Add your balance</p>
+                  <p className='mt-1 max-w-sm text-[0.9375rem] leading-normal sm:text-base text-ink-soft'>Add as much balance as you want to manage, with no limits.</p>
+                </div>
+                <Image src={step_2} sizes='(min-width: 640px) 200px, 112px' className='h-auto w-full rounded-xl' alt='button ilustration'></Image>
+              </li>
+              <li data-aos="fade-up" className='grid grid-cols-[28px_minmax(0,1fr)_112px] items-center gap-4 border-t border-rule py-5 sm:grid-cols-[40px_minmax(0,1fr)_200px] sm:gap-6'>
+                <span className='font-display text-2xl font-semibold tracking-tight text-brand sm:text-3xl'>3</span>
+                <div>
+                  <p className='font-display text-lg font-semibold tracking-[-0.02em] sm:text-xl'>Manage and ajust</p>
+                  <p className='mt-1 max-w-sm text-[0.9375rem] leading-normal sm:text-base text-ink-soft'>Review and manage your expenses.</p>
+                </div>
+                <Image src={step_3} sizes='(min-width: 640px) 200px, 112px' className='h-auto w-full rounded-xl' alt='grafic ilustration'></Image>
+              </li>
+            </ol>
+          </div>
+        </section>
+        <section id="sectionSecurity" className='bg-brand-deep text-white'>
+          <div className='mx-auto grid w-full max-w-7xl gap-14 px-5 py-20 md:px-10 md:py-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-20'>
+              <div className='flex flex-col items-start gap-8'>
+                <h2 className='text-4xl font-semibold tracking-[-0.04em] sm:text-5xl'>Security</h2>
+                <p className='max-w-sm text-2xl leading-snug text-white/85'>Your financial information is yours.</p>
+                <Image data-aos="zoom-out" src={security} width={120} height={120} alt='shield ilustration'></Image>
               </div>
-              <div className='flex flex-col gap-4'>
-                <div data-aos="fade-up" className='flex items-start gap-5 rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-sm transition-colors duration-300 hover:bg-white/10'>
-                  <div className='flex shrink-0 rounded-xl bg-green-400/15 p-3 text-green-300'>
-                    <LuLockKeyhole size={28} />
+              <ul className='border-b border-white/15'>
+                <li data-aos="fade-up" className='flex items-start gap-5 border-t border-white/15 py-7'>
+                  <LuLockKeyhole aria-hidden size={26} className='mt-1 shrink-0 text-lime' />
+                  <div>
+                    <p className='text-xl font-semibold tracking-tight'>Encrypted end to end</p>
+                    <p className='mt-1.5 max-w-[52ch] leading-relaxed text-white/75'>Your financial data is encrypted in transit and at rest, so only you can access it.</p>
                   </div>
-                  <div className='flex flex-col gap-1'>
-                    <p className='text-lg font-semibold'>Encrypted end to end</p>
-                    <p className='leading-relaxed text-green-50/80'>Your financial data is encrypted in transit and at rest, so only you can access it.</p>
+                </li>
+                <li data-aos="fade-up" className='flex items-start gap-5 border-t border-white/15 py-7'>
+                  <LuEyeOff aria-hidden size={26} className='mt-1 shrink-0 text-lime' />
+                  <div>
+                    <p className='text-xl font-semibold tracking-tight'>Your privacy comes first</p>
+                    <p className='mt-1.5 max-w-[52ch] leading-relaxed text-white/75'>We never sell or share your information with third parties. Your data stays yours.</p>
                   </div>
-                </div>
-                <div data-aos="fade-up" className='flex items-start gap-5 rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-sm transition-colors duration-300 hover:bg-white/10'>
-                  <div className='flex shrink-0 rounded-xl bg-green-400/15 p-3 text-green-300'>
-                    <LuEyeOff size={28} />
+                </li>
+                <li data-aos="fade-up" className='flex items-start gap-5 border-t border-white/15 py-7'>
+                  <LuFileCheck aria-hidden size={26} className='mt-1 shrink-0 text-lime' />
+                  <div>
+                    <p className='text-xl font-semibold tracking-tight'>Secure and reliable backups</p>
+                    <p className='mt-1.5 max-w-[52ch] leading-relaxed text-white/75'>Strict access controls keep your records safe and always available.</p>
                   </div>
-                  <div className='flex flex-col gap-1'>
-                    <p className='text-lg font-semibold'>Your privacy comes first</p>
-                    <p className='leading-relaxed text-green-50/80'>We never sell or share your information with third parties. Your data stays yours.</p>
-                  </div>
-                </div>
-                <div data-aos="fade-up" className='flex items-start gap-5 rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-sm transition-colors duration-300 hover:bg-white/10'>
-                  <div className='flex shrink-0 rounded-xl bg-green-400/15 p-3 text-green-300'>
-                    <LuFileCheck size={28} />
-                  </div>
-                  <div className='flex flex-col gap-1'>
-                    <p className='text-lg font-semibold'>Secure and reliable backups</p>
-                    <p className='leading-relaxed text-green-50/80'>Strict access controls keep your records safe and always available.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
+                </li>
+              </ul>
           </div>
         </section>
       </main>
-      <footer className='bg-gray-950 text-gray-300'>
-        <div className='mx-auto grid w-full max-w-7xl gap-4 px-6 py-12 text-sm md:grid-cols-3 md:px-10'>
+      <footer className='border-t border-white/10 bg-[#06140d] text-white/75'>
+        <div className='mx-auto grid w-full max-w-7xl gap-4 px-5 py-10 text-sm md:grid-cols-3 md:px-10'>
           <p>Creator: Angel Reyes</p>
-          <p>Contact: <a href='mailto:ar731684@gmail.com' className='text-green-400 underline-offset-4 transition-colors hover:text-green-300 hover:underline'>ar731684@gmail.com</a></p>
+          <p>Contact: <a href='mailto:ar731684@gmail.com' className='text-lime underline-offset-4 hover:underline'>ar731684@gmail.com</a></p>
           <p>To report  : </p>
         </div>
       </footer>
