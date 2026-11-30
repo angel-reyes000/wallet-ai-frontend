@@ -19,8 +19,8 @@ function ErrorList ({ errors, status }: { errors: FieldErrors, status: CardStatu
 
     return (
         <div role="alert" className="flex flex-col gap-1 text-sm font-medium">
-            {messages.map(text => <p key={text} className="text-red-400">{text}</p>)}
-            {status && <p className={status.type === "error" ? "text-red-400" : "text-green-300"}>{status.text}</p>}
+            {messages.map(text => <p key={text} className="text-neg">{text}</p>)}
+            {status && <p className={status.type === "error" ? "text-neg" : "text-pos"}>{status.text}</p>}
         </div>
     )
 }
@@ -226,23 +226,23 @@ export default function Cards () {
 
     return (
         <>
-            <dialog ref={refModalAddCard} className="m-auto flex w-[95%] max-w-lg flex-col gap-5 rounded-2xl border border-white/10 bg-app-surface p-5 text-white shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-sm sm:p-6">
+            <dialog ref={refModalAddCard} className="app-dialog flex w-[95%] max-w-lg flex-col gap-6 p-5 sm:p-7">
                 <div className="flex items-center justify-between">
-                    <h1 className="text-2xl font-bold">Add Card</h1>
+                    <h1 className="text-2xl font-semibold tracking-tight">Add Card</h1>
                     <button aria-label="Close" onClick={() => {
                         refModalAddCard.current?.close()
                         refModalAddCard.current!.style.display = 'none';
                         resetFormFeedback();
-                    }} className="cursor-pointer rounded-lg p-2 rotate-45 transition-colors hover:bg-white/10 active-scale-95"><FaPlus size={22} /></button>
+                    }} className="icon-btn rotate-45"><FaPlus size={18} /></button>
                 </div>
                 <div className="flex flex-col gap-5">
-                    <div className="flex h-[200px] w-full max-w-[400px] flex-col justify-between gap-5 self-center rounded-2xl p-5 card-premium" style={cardStyle(dataCard.background_color, dataCard.color)}>
-                        <div className="flex justify-between gap-5">
-                            <label className="flex gap-1 text-[1.05rem] font-semibold">
+                    <div className="flex min-h-[230px] w-full max-w-[400px] flex-col justify-between gap-5 self-center rounded-[18px] p-5 card-premium [&_input]:min-w-0 [&_input]:rounded-t [&_input]:border-b [&_input]:border-current/50 [&_input]:bg-current/5 [&_input]:px-1 [&_select]:rounded-t [&_select]:border-b [&_select]:border-current/50 [&_select_option]:bg-[#ffffff] [&_select_option]:text-[#111111]" style={cardStyle(dataCard.background_color, dataCard.color)}>
+                        <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-4">
+                            <label className="flex min-w-0 flex-col gap-1 text-sm font-medium [&>*:last-child]:text-base">
                                 <span>Name: </span>
-                                <input value={dataCard.name} onChange={(e) => setDataCard({...dataCard, name: e.target.value})} maxLength={30} className="w-[80%] focus:outline-0 border-b-1"></input>
+                                <input value={dataCard.name} onChange={(e) => setDataCard({...dataCard, name: e.target.value})} maxLength={30} className="w-full"></input>
                             </label>
-                            <label className="flex gap-1 text-[1.05rem] font-semibold">
+                            <label className="flex min-w-0 flex-col gap-1 text-sm font-medium [&>*:last-child]:text-base">
                                 <span>Type:</span>
                                 <select value={dataCard.type} onChange={(e) => setDataCard({...dataCard, type: e.target.value})}>
                                     <option value={''} disabled>Select type</option>
@@ -251,15 +251,15 @@ export default function Cards () {
                                 </select>
                             </label>
                         </div>
-                        <label className="w-[80%] text-[1.05rem] font-semibold">
-                            Last four digits: *******************
-                            <input value={dataCard.last_numbers} onChange={(e) => setDataCard({...dataCard, last_numbers: e.target.value.replace(/\D/g, "").slice(0, 4)})} inputMode="numeric" maxLength={4} className="w-[20%]"></input>
+                        <label className="font-mono text-[0.9375rem]">
+                            <span className="mb-1 block font-sans text-sm font-medium">Last four digits:</span>**** **** **** 
+                            <input value={dataCard.last_numbers} onChange={(e) => setDataCard({...dataCard, last_numbers: e.target.value.replace(/\D/g, "").slice(0, 4)})} inputMode="numeric" maxLength={4} className="ml-1 w-[5.5ch]"></input>
                         </label>
                         <div className="flex items-center justify-between">
                             <label>
-                                <span className="font-semibold">CVV: ***</span>
+                                <span className="text-sm font-medium whitespace-nowrap">CVV: ***</span>
                             </label>
-                            <label className="font-semibold">
+                            <label className="flex min-w-0 items-center gap-1 text-sm font-medium">
                                 <span >Vence: </span>
                                 <input value={dataCard.expired_date} onChange={(e) => setDataCard({...dataCard, expired_date: e.target.value})} type="month" min="2000-01" max="2100-12"></input>
                             </label>
@@ -286,11 +286,11 @@ export default function Cards () {
                     }} className="btn btn-ghost w-[110px]">Cancel</button>
                 </div>
             </dialog>
-            <div className="flex w-full min-w-0 flex-1 flex-col gap-4 p-5 pb-40 text-white sm:p-8 sm:pb-40 lg:p-10 lg:pb-40">
-                <div className="flex flex-wrap items-center justify-between gap-5 pb-2">
+            <div className="app-page">
+                <div className="flex flex-wrap items-end justify-between gap-5">
                     <div>
-                        <h1 className='text-3xl font-bold tracking-tight sm:text-4xl'>Cards</h1>
-                        <p className="mt-1 text-green-100/70">Analize visually your cards</p>
+                        <h1 className='app-title'>Cards</h1>
+                        <p className="mt-3 text-muted">Analize visually your cards</p>
                     </div>
                     <button onClick={() => {
                         resetFormFeedback();
@@ -306,73 +306,76 @@ export default function Cards () {
                             expired_date: "",
                             created_at: "",
                         })
-                    }} className="btn btn-primary px-5 py-2.5 text-base"><FaPlus size={16}/> Add card</button>
+                    }} className="btn btn-primary"><FaPlus size={13}/> Add card</button>
                 </div>
+                <div className="grid gap-5 md:grid-cols-2 2xl:grid-cols-3">
                 {cards.sort((a, b) => a.expired_date?.localeCompare(b?.expired_date)).map(card => card.id !== dataCard.id ? (
-                    <div key={card.id} className="flex flex-wrap gap-5">
-                        <div className="app-card flex w-full flex-col items-center gap-5 lg:flex-row lg:items-start">
-                            <div className="flex h-[200px] w-full max-w-[300px] shrink-0 flex-col justify-between gap-5 rounded-2xl p-5 card-premium sm:max-w-[380px]" style={cardStyle(card.background_color, card.color)}>
-                                <div className="flex justify-between">
-                                    <p className="text-[1.05rem] font-semibold">{card.name}</p>
-                                    <p className="text-[1.05rem] font-semibold">{card.type}</p>
+                    <div key={card.id}>
+                        <div className="app-card flex h-full w-full flex-col items-center gap-6">
+                            <div className="flex aspect-[1.6] w-full max-w-[380px] shrink-0 flex-col justify-between gap-4 rounded-[18px] p-5 card-premium" style={cardStyle(card.background_color, card.color)}>
+                                <div className="flex items-start justify-between gap-3">
+                                    <p className="min-w-0 truncate font-display text-xl font-semibold tracking-tight">{card.name}</p>
+                                    <p className="text-sm font-medium">{card.type}</p>
                                 </div>
-                                <p className="w-full text-[1.05rem] font-semibold">*******************{card.last_numbers}</p>
-                                <div className="flex items-center justify-between">
-                                    <p className="font-semibold">CVV: ***</p>
-                                    <p className="font-semibold">Vence: {card.expired_date?.slice(0,7)}</p>
+                                <span aria-hidden="true" className="card-chip" />
+                                <p className="font-mono text-lg tracking-[0.08em]">**** **** **** {card.last_numbers}</p>
+                                <div className="flex items-center justify-between text-sm font-medium">
+                                    <p>CVV: ***</p>
+                                    <p>Vence: {card.expired_date?.slice(0,7)}</p>
                                 </div>
                             </div>
                             <div className="flex w-full min-w-0 flex-col gap-5">
                                 <div className="flex items-center justify-between">
-                                    <h2 className="text-lg font-semibold">Details</h2>
-                                    <button onClick={() => { resetFormFeedback(); setDataCard(card); }} className="btn btn-primary">Edit card</button>
+                                    <h2 className="app-h2">Details</h2>
+                                    <button onClick={() => { resetFormFeedback(); setDataCard(card); }} className="btn btn-ghost">Edit card</button>
                                 </div>
-                                <div className="grid gap-x-8 gap-y-3 sm:grid-cols-2 xl:grid-cols-3">
-                                    <label className="flex flex-wrap gap-1">
-                                        <span className="font-semibold text-green-100/70">Name card:</span>
+                                <div className="flex flex-col">
+                                    <label className="flex items-baseline justify-between gap-4 border-b border-app-line py-2.5 text-[0.9375rem] last:border-0 [&>p]:font-medium">
+                                        <span className="app-label">Name card:</span>
                                         <p>{card.name}</p>
                                     </label>
-                                    <label className="flex flex-wrap gap-1">
-                                        <span className="font-semibold text-green-100/70">Type:</span>
+                                    <label className="flex items-baseline justify-between gap-4 border-b border-app-line py-2.5 text-[0.9375rem] last:border-0 [&>p]:font-medium">
+                                        <span className="app-label">Type:</span>
                                         <p>{card.type}</p>
                                     </label>
-                                    <label className="flex flex-wrap gap-1">
-                                        <span className="font-semibold text-green-100/70">Last four digits</span>
+                                    <label className="flex items-baseline justify-between gap-4 border-b border-app-line py-2.5 text-[0.9375rem] last:border-0 [&>p]:font-medium">
+                                        <span className="app-label">Last four digits</span>
                                         <p>{card.last_numbers}</p>
                                     </label>
-                                    <label className="flex flex-wrap gap-1">
-                                        <span className="font-semibold text-green-100/70">Expired date:</span>
+                                    <label className="flex items-baseline justify-between gap-4 border-b border-app-line py-2.5 text-[0.9375rem] last:border-0 [&>p]:font-medium">
+                                        <span className="app-label">Expired date:</span>
                                         <p>{card.expired_date?.slice(0,7)}</p>
                                     </label>
-                                    <label className="flex flex-wrap gap-1">
-                                        <span className="font-semibold text-green-100/70">Background color:</span>
-                                        <p>{card.background_color}</p>
+                                    <label className="flex items-baseline justify-between gap-4 border-b border-app-line py-2.5 text-[0.9375rem] last:border-0 [&>p]:font-medium">
+                                        <span className="app-label">Background color:</span>
+                                        <p className="flex items-center gap-2 font-mono text-sm"><span aria-hidden="true" className="size-4 rounded-[5px] border border-app-line" style={{ backgroundColor: card.background_color }} />{card.background_color}</p>
                                     </label>
-                                    <label className="flex flex-wrap gap-1">
-                                        <span className="font-semibold text-green-100/70">Color:</span>
-                                        <p>{card.color}</p>
+                                    <label className="flex items-baseline justify-between gap-4 border-b border-app-line py-2.5 text-[0.9375rem] last:border-0 [&>p]:font-medium">
+                                        <span className="app-label">Color:</span>
+                                        <p className="flex items-center gap-2 font-mono text-sm"><span aria-hidden="true" className="size-4 rounded-[5px] border border-app-line" style={{ backgroundColor: card.color }} />{card.color}</p>
                                     </label>
                                 </div>
                             </div>
                         </div>
                     </div>
                 ) : (
-                    <div key={card.id} className="flex flex-wrap gap-5">
-                        <div className="app-card flex w-full flex-col items-center gap-5 lg:flex-row lg:items-start">
-                            <div className="flex h-[200px] w-full max-w-[300px] shrink-0 flex-col justify-between gap-5 rounded-2xl p-5 card-premium sm:max-w-[380px]" style={cardStyle(dataCard.background_color, dataCard.color)}>
-                                <div className="flex justify-between">
-                                    <p className="text-[1.05rem] font-semibold">{dataCard.name}</p>
-                                    <p className="text-[1.05rem] font-semibold">{dataCard.type}</p>
+                    <div key={card.id} className="md:col-span-full">
+                        <div className="app-card flex w-full flex-col items-center gap-6 !border-accent lg:flex-row lg:items-start lg:gap-8">
+                            <div className="flex aspect-[1.6] w-full max-w-[380px] shrink-0 flex-col justify-between gap-4 rounded-[18px] p-5 card-premium" style={cardStyle(dataCard.background_color, dataCard.color)}>
+                                <div className="flex items-start justify-between gap-3">
+                                    <p className="min-w-0 truncate font-display text-xl font-semibold tracking-tight">{dataCard.name}</p>
+                                    <p className="text-sm font-medium">{dataCard.type}</p>
                                 </div>
-                                <p className="w-full text-[1.05rem] font-semibold">*******************{dataCard.last_numbers}</p>
-                                <div className="flex items-center justify-between">
-                                    <p className="font-semibold">CVV: ***</p>
-                                    <p className="font-semibold">Vence: {dataCard.expired_date?.slice(0,7)}</p>
+                                <span aria-hidden="true" className="card-chip" />
+                                <p className="font-mono text-lg tracking-[0.08em]">**** **** **** {dataCard.last_numbers}</p>
+                                <div className="flex items-center justify-between text-sm font-medium">
+                                    <p>CVV: ***</p>
+                                    <p>Vence: {dataCard.expired_date?.slice(0,7)}</p>
                                 </div>
                             </div>
                             <div className="flex w-full min-w-0 flex-col gap-5">
                                 <div className="flex items-center justify-between">
-                                    <h2 className="text-lg font-semibold">Details</h2>
+                                    <h2 className="app-h2">Details</h2>
                                     <div className="flex gap-2">
                                         <button onClick={() => submitCard("edit")} className="btn btn-primary">Save</button>
                                         <button onClick={() => { resetFormFeedback(); setDataCard({
@@ -384,17 +387,17 @@ export default function Cards () {
                                             color: "#000000",
                                             expired_date: "",
                                             created_at: "",
-                                        }); }} className="btn btn-danger">cancel</button>
+                                        }); }} className="btn btn-ghost">cancel</button>
                                     </div>
                                 </div>
                                 <ErrorList errors={cardErrors} status={cardStatus} />
-                                <div className="grid gap-x-8 gap-y-4 sm:grid-cols-2 xl:grid-cols-3">
+                                <div className="grid gap-x-6 gap-y-4 sm:grid-cols-2">
                                     <label className="flex flex-col gap-1">
-                                        <span className="text-sm font-semibold text-green-100/70">Name card:</span>
-                                        <input value={dataCard.name} onChange={(e) => setDataCard({...dataCard, name: e.target.value})} placeholder="name..." maxLength={30} aria-invalid={!!cardErrors.name} className={"app-field" + (cardErrors.name ? " !border-red-500" : "")}></input>
+                                        <span className="app-label">Name card:</span>
+                                        <input value={dataCard.name} onChange={(e) => setDataCard({...dataCard, name: e.target.value})} placeholder="name..." maxLength={30} aria-invalid={!!cardErrors.name} className={"app-field" + (cardErrors.name ? " !border-neg" : "")}></input>
                                     </label>
                                     <label className="flex flex-col gap-1">
-                                        <span className="text-sm font-semibold text-green-100/70">Type:</span>
+                                        <span className="app-label">Type:</span>
                                         <select value={dataCard.type} onChange={(e) => setDataCard({...dataCard, type: e.target.value})} className="app-field cursor-pointer">
                                             <option value={''} disabled>Select type</option>
                                     <option value={'Credit'}>Credit</option>
@@ -402,19 +405,19 @@ export default function Cards () {
                                         </select>
                                     </label>
                                     <label className="flex flex-col gap-1">
-                                        <span className="text-sm font-semibold text-green-100/70">Last four digits:</span>
-                                        <input value={dataCard.last_numbers} onChange={(e) => setDataCard({...dataCard, last_numbers: e.target.value.replace(/\D/g, "").slice(0, 4)})} inputMode="numeric" maxLength={4} aria-invalid={!!cardErrors.last_numbers} className={"app-field" + (cardErrors.last_numbers ? " !border-red-500" : "")}></input>
+                                        <span className="app-label">Last four digits:</span>
+                                        <input value={dataCard.last_numbers} onChange={(e) => setDataCard({...dataCard, last_numbers: e.target.value.replace(/\D/g, "").slice(0, 4)})} inputMode="numeric" maxLength={4} aria-invalid={!!cardErrors.last_numbers} className={"app-field" + (cardErrors.last_numbers ? " !border-neg" : "")}></input>
                                     </label>
                                     <label className="flex flex-col gap-1">
-                                        <span className="text-sm font-semibold text-green-100/70">Expired date:</span>
-                                        <input value={dataCard.expired_date?.slice(0,7)} onChange={(e) => setDataCard({...dataCard, expired_date: e.target.value})} type="month" min="2000-01" max="2100-12" aria-invalid={!!cardErrors.expired_date} className={"app-field [&::-webkit-calendar-picker-indicator]:invert cursor-pointer" + (cardErrors.expired_date ? " !border-red-500" : "")}></input>
+                                        <span className="app-label">Expired date:</span>
+                                        <input value={dataCard.expired_date?.slice(0,7)} onChange={(e) => setDataCard({...dataCard, expired_date: e.target.value})} type="month" min="2000-01" max="2100-12" aria-invalid={!!cardErrors.expired_date} className={"app-field [&::-webkit-calendar-picker-indicator]:invert cursor-pointer" + (cardErrors.expired_date ? " !border-neg" : "")}></input>
                                     </label>
                                     <label className="flex items-center gap-2">
-                                        <span className="text-sm font-semibold text-green-100/70">Background color:</span>
+                                        <span className="app-label">Background color:</span>
                                         <input value={dataCard.background_color} onChange={(e) => setDataCard({...dataCard, background_color: e.target.value})} type="color" className="h-8 w-10 cursor-pointer rounded bg-transparent"></input>
                                     </label>
                                     <label className="flex items-center gap-2">
-                                        <span className="text-sm font-semibold text-green-100/70">Color:</span>
+                                        <span className="app-label">Color:</span>
                                         <input value={dataCard.color} onChange={(e) => setDataCard({...dataCard, color: e.target.value})} type="color" className="h-8 w-10 cursor-pointer rounded bg-transparent"></input>
                                     </label>
                                 </div>
@@ -422,7 +425,7 @@ export default function Cards () {
                         </div>
                     </div>
                 ))}
-
+                </div>
             </div>
         </>
     )

@@ -7,11 +7,18 @@ import { FaHome, FaCreditCard } from 'react-icons/fa';
 import { FiSettings } from 'react-icons/fi';
 import './menu.css';
 import { FaTriangleExclamation } from 'react-icons/fa6';
-import { LuMenu, LuArrowUpDown } from 'react-icons/lu';
-import { useRouter } from 'next/navigation';
+import { LuArrowUpDown } from 'react-icons/lu';
+import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState, useRef } from 'react';
 import { dataUser } from '@/app/schemas/schemas'; 
 import { jwtDecode } from 'jwt-decode'; 
+
+const sections = [
+    { href: '/wallet_ai', label: 'Resume', Icon: FaHome },
+    { href: '/wallet_ai/transactions', label: 'Transactions', Icon: LuArrowUpDown },
+    { href: '/wallet_ai/cards', label: 'Cards', Icon: FaCreditCard },
+    { href: '/wallet_ai/configuration', label: 'Configuration', Icon: FiSettings },
+];
 
 export default function Menu () {
     const [dataUser, setDataUser] = useState<dataUser>(); 
@@ -19,6 +26,7 @@ export default function Menu () {
     const refModal = useRef<HTMLDialogElement>(null);
 
     const router = useRouter();
+    const pathname = usePathname();
 
     useEffect(() => {
         const token = localStorage.getItem('token');
@@ -86,90 +94,40 @@ export default function Menu () {
 
     return (
         <>
-            <dialog ref={refModal} className='m-auto flex w-[90%] max-w-sm flex-col gap-4 rounded-2xl border border-white/10 bg-app-surface p-6 text-white shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-sm'>
+            <dialog ref={refModal} className='app-dialog flex w-[90%] max-w-sm flex-col gap-5 p-7'>
                 <div className='flex items-center justify-center w-full'>
-                    <FaTriangleExclamation size={52} className='rounded-full bg-black/40 p-3 text-yellow-400' />
+                    <FaTriangleExclamation size={56} className='rounded-full bg-amber-300/10 p-4 text-amber-300' />
                 </div>
                 <div className='flex justify-between'>
-                    <p className='w-full text-center text-xl font-bold'>Session expired!</p>
-                </div>                
+                    <p className='w-full text-center font-display text-2xl font-semibold tracking-tight'>Session expired!</p>
+                </div>
                 <div className='flex flex-row'>
                     <button onClick={() => redirectionLogin()}
-                        className='btn btn-primary w-full py-2.5'>
+                        className='btn btn-primary w-full'>
                             Log in
                     </button>
                 </div>
             </dialog>
-            {/*----------------------------------MENU ORIGINAL---------------------------------*/}
-            <div className='menu_animation_open'>
-                <div className='menu_header_and_sections'>
-                    <div className='menu_header'>
-                        <div className='menu_icon'>
-                          <LuMenu size={40} />  
-                        </div>      
-                        <div onClick={() => router.push('/')} className='menu_logo'>
-                            <Image src={logo} width={40} height={40} alt='logo'></Image>
-                            <p className='flex text-[1.2rem] font-bold mr-10'>Wallet-<span className='bg-linear-to-t from-green-600 to-green-300 bg-clip-text text-transparent'>AI</span></p>                      
-                        </div>                  
-                    </div>
-                    <div className='menu_sections'>
-                        <Link href={'/wallet_ai'} className='flex items-center gap-3 rounded-lg px-3 py-2.5 text-green-50/90 transition-colors duration-200 hover:bg-green-700 hover:text-white focus-visible:outline-2 focus-visible:outline-green-400'>
-                            <FaHome size={20} />Resume
+            <aside className='menu'>
+                <div onClick={() => router.push('/')} className='menu_logo'>
+                    <Image src={logo} width={34} height={34} alt='logo'></Image>
+                    <p>Wallet-<span>AI</span></p>
+                </div>
+                <nav aria-label='Primary' className='menu_sections'>
+                    {sections.map(({ href, label, Icon }) => (
+                        <Link key={href} href={href} aria-current={pathname === href ? 'page' : undefined} title={label}>
+                            <Icon size={18} aria-hidden /><span>{label}</span>
                         </Link>
-                        <Link href={'/wallet_ai/transactions'} className='flex items-center gap-3 rounded-lg px-3 py-2.5 text-green-50/90 transition-colors duration-200 hover:bg-green-700 hover:text-white focus-visible:outline-2 focus-visible:outline-green-400'>
-                            <LuArrowUpDown size={20} />Transactions
-                        </Link>
-                        <Link href={'/wallet_ai/cards'} className='flex items-center gap-3 rounded-lg px-3 py-2.5 text-green-50/90 transition-colors duration-200 hover:bg-green-700 hover:text-white focus-visible:outline-2 focus-visible:outline-green-400'>
-                            <FaCreditCard size={20} />Cards
-                        </Link>
-                        <Link href={'/wallet_ai/configuration'} className='flex items-center gap-3 rounded-lg px-3 py-2.5 text-green-50/90 transition-colors duration-200 hover:bg-green-700 hover:text-white focus-visible:outline-2 focus-visible:outline-green-400'>
-                            <FiSettings size={20} />Configuration
-                        </Link>
-                    </div>
-                </div>                
-                <div className='menu_letter_emailname'>
+                    ))}
+                </nav>
+                <div className='menu_user'>
                     <p className='menu_letter'>{dataUser?.username[0].toUpperCase()}</p>
                     <div className='menu_emailname'>
                         <p>{dataUser?.username}</p>
                         <p>{dataUser?.email}</p>
                     </div>
                 </div>
-            </div>
-            {/*----------------------------------MENU FAKE-------------------------------------*/}
-            <div className='menu_animation_open' style={{'position': 'static'}}>
-                <div className='menu_header_and_sections'>
-                    <div className='menu_header'>
-                        <div className='menu_icon'>
-                          <LuMenu size={40} />  
-                        </div>      
-                        <div onClick={() => router.push('/')} className='menu_logo'>
-                            <Image src={logo} width={40} height={40} alt='logo'></Image>
-                            <p className='flex text-[1.2rem] font-bold mr-10'>Wallet-<span className='bg-linear-to-t from-green-600 to-green-300 bg-clip-text text-transparent'>AI</span></p>                      
-                        </div>                  
-                    </div>
-                    <div className='menu_sections'>
-                        <Link href={'/wallet_ai'} className='flex items-center gap-3 rounded-lg px-3 py-2.5 text-green-50/90 transition-colors duration-200 hover:bg-green-700 hover:text-white focus-visible:outline-2 focus-visible:outline-green-400'>
-                            <FaHome size={20} />Resume
-                        </Link>
-                        <Link href={'/wallet_ai/transactions'} className='flex items-center gap-3 rounded-lg px-3 py-2.5 text-green-50/90 transition-colors duration-200 hover:bg-green-700 hover:text-white focus-visible:outline-2 focus-visible:outline-green-400'>
-                            <LuArrowUpDown size={20} />Transactions
-                        </Link>
-                        <Link href={'/wallet_ai/cards'} className='flex items-center gap-3 rounded-lg px-3 py-2.5 text-green-50/90 transition-colors duration-200 hover:bg-green-700 hover:text-white focus-visible:outline-2 focus-visible:outline-green-400'>
-                            <FaCreditCard size={20} />Cards
-                        </Link>
-                        <Link href={'/wallet_ai/configuration'} className='flex items-center gap-3 rounded-lg px-3 py-2.5 text-green-50/90 transition-colors duration-200 hover:bg-green-700 hover:text-white focus-visible:outline-2 focus-visible:outline-green-400'>
-                            <FiSettings size={20} />Configuration
-                        </Link>
-                    </div>
-                </div>                
-                <div className='menu_letter_emailname'>
-                    <p className='menu_letter'>{dataUser?.username[0].toUpperCase()}</p>
-                    <div className='menu_emailname'>
-                        <p>{dataUser?.username}</p>
-                        <p>{dataUser?.email}</p>
-                    </div>
-                </div>
-            </div>
+            </aside>
         </>
     )
 }
